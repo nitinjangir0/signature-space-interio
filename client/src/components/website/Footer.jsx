@@ -1,155 +1,152 @@
-"use client";
 
-import React from "react";
 import Link from "next/link";
+
+const navigation = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
+];
+
+const services = [
+  "Residential Interiors",
+  "Commercial Interiors",
+  "Space Planning",
+  "3D Visualization",
+  "Furniture Design",
+  "Turnkey Projects",
+];
+
+const socialLinks = [
+  { label: "Instagram", short: "IG", href: "https://www.instagram.com/" },
+  { label: "Facebook", short: "FB", href: "https://www.facebook.com/" },
+  { label: "LinkedIn", short: "IN", href: "https://www.linkedin.com/" },
+];
 
 export default function Footer() {
   return (
-    <footer className="mt-24 w-full bg-[#171717] text-white">
-      
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10">
+    <footer className="relative w-full border-t border-[#A18B70]/50 bg-[#F4F1EA] text-[#38342F]">
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-5 pt-7 pb-8 sm:px-8 lg:px-14">
+
+        {/* Main footer */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 border-b border-[#DED5C8] pb-10 md:grid-cols-4 md:gap-8">
 
           {/* Brand */}
-          <div>
+          <div className="col-span-2 md:col-span-1">
+
             <Link href="/" className="inline-block">
-              <h2 className="font-serif text-2xl tracking-[0.15em]">
+              <h2 className="font-serif text-xl tracking-[0.13em]">
                 SIGNATURE
               </h2>
 
-              <p className="mt-1 text-[10px] uppercase tracking-[0.35em] text-neutral-400">
+              <p className="mt-1 text-[9px] uppercase tracking-[0.3em] text-[#A18B70]">
                 Space Interio
               </p>
             </Link>
 
-            <p className="mt-6 max-w-xs text-sm leading-7 text-neutral-400">
-              Creating timeless interiors where elegance,
-              functionality and personal style come together.
+            <p className="mt-4 max-w-[240px] text-xs leading-6 text-[#71695F]">
+              Creating thoughtful interiors where timeless design,
+              comfort and functionality come together.
             </p>
 
-            <div className="mt-7 flex gap-3">
-              <a
-                href="#"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-700 text-xs transition hover:bg-white hover:text-black"
-              >
-                IG
-              </a>
-
-              <a
-                href="#"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-700 text-xs transition hover:bg-white hover:text-black"
-              >
-                FB
-              </a>
-
-              <a
-                href="#"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-700 text-xs transition hover:bg-white hover:text-black"
-              >
-                IN
-              </a>
+            <div className="mt-5 flex items-center gap-2">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="flex h-8 w-8 items-center justify-center border border-[#DED5C8] text-[9px] text-[#71695F] transition-colors hover:border-[#38342F] hover:bg-[#38342F] hover:text-[#F4F1EA]"
+                >
+                  {social.short}
+                </a>
+              ))}
             </div>
+
           </div>
 
-          {/* Explore */}
+          {/* Navigation */}
           <div>
-            <h3 className="mb-6 text-xs uppercase tracking-[0.25em] text-neutral-300">
+            <h3 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em]">
               Explore
             </h3>
 
-            <ul className="space-y-4 text-sm text-neutral-400">
-              <li>
-                <Link href="/" className="hover:text-white">
-                  Home
-                </Link>
-              </li>
-
-              <li>
-                <Link href="/about" className="hover:text-white">
-                  About Us
-                </Link>
-              </li>
-
-              <li>
-                <Link href="/projects" className="hover:text-white">
-                  Projects
-                </Link>
-              </li>
-
-              <li>
-                <Link href="/services" className="hover:text-white">
-                  Services
-                </Link>
-              </li>
-
-              <li>
-                <Link href="/contact" className="hover:text-white">
-                  Contact
-                </Link>
-              </li>
+            <ul className="space-y-3">
+              {navigation.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="text-xs text-[#71695F] transition-colors hover:text-[#A18B70]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Services */}
           <div>
-            <h3 className="mb-6 text-xs uppercase tracking-[0.25em] text-neutral-300">
+            <h3 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em]">
               Services
             </h3>
 
-            <ul className="space-y-4 text-sm text-neutral-400">
-              <li>Residential Interiors</li>
-              <li>Commercial Interiors</li>
-              <li>Space Planning</li>
-              <li>3D Visualization</li>
-              <li>Furniture Design</li>
-              <li>Turnkey Projects</li>
+            <ul className="space-y-3">
+              {services.map((service) => (
+                <li
+                  key={service}
+                  className="text-xs text-[#71695F]"
+                >
+                  {service}
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h3 className="mb-6 text-xs uppercase tracking-[0.25em] text-neutral-300">
-              Contact
+            <h3 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em]">
+              Get In Touch
             </h3>
 
-            <div className="space-y-5 text-sm text-neutral-400">
+            <div className="space-y-4 text-xs text-[#71695F]">
 
               <div>
-                <p className="mb-1 text-xs text-neutral-500">
-                  PHONE
+                <p className="mb-1 text-[9px] uppercase tracking-[0.14em] text-[#A18B70]">
+                  Phone
                 </p>
 
                 <a
-                  href="tel:+919XXXXXXXXX"
-                  className="hover:text-white"
+                  href="tel:+917340369704"
+                  className="transition-colors hover:text-[#38342F]"
                 >
-                  +91 9XXXXXXXXX
+                  +91 73403 693704
                 </a>
               </div>
 
               <div>
-                <p className="mb-1 text-xs text-neutral-500">
-                  EMAIL
+                <p className="mb-1 text-[9px] uppercase tracking-[0.14em] text-[#A18B70]">
+                  Email
                 </p>
 
                 <a
                   href="mailto:hello@signatureinterio.com"
-                  className="break-all hover:text-white"
+                  className="break-all transition-colors hover:text-[#38342F]"
                 >
                   hello@signatureinterio.com
                 </a>
               </div>
 
               <div>
-                <p className="mb-1 text-xs text-neutral-500">
-                  STUDIO
+                <p className="mb-1 text-[9px] uppercase tracking-[0.14em] text-[#A18B70]">
+                  Studio
                 </p>
 
-                <p className="leading-6">
-                  Jaipur, Rajasthan
-                  <br />
-                  India
+                <p className="leading-5">
+                  Jaipur, Rajasthan, India
                 </p>
               </div>
 
@@ -158,61 +155,58 @@ export default function Footer() {
 
         </div>
 
-        {/* CTA */}
-        <div className="mt-16 border-t border-neutral-800 pt-10">
+        {/* Project CTA */}
+        <div className="flex flex-col gap-4 border-b border-[#DED5C8] py-7 sm:flex-row sm:items-center sm:justify-between">
 
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h3 className="font-serif text-2xl sm:text-[27px]">
+              Let's create something meaningful.
+            </h3>
 
-            <div>
-              <p className="font-serif text-2xl sm:text-3xl">
-                Let's create your space.
-              </p>
-
-              <p className="mt-2 text-sm text-neutral-500">
-                Have a project in mind? Let's talk.
-              </p>
-            </div>
-
-            <Link
-              href="/contact"
-              className="group inline-flex w-fit items-center gap-3 rounded-full border border-neutral-600 px-6 py-3 text-sm transition hover:bg-white hover:text-black"
-            >
-              Start a Project
-              <span className="transition-transform group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-
+            <p className="mt-1 text-xs text-[#71695F]">
+              Have a space in mind? Let's bring your vision to life.
+            </p>
           </div>
+
+          <Link
+            href="/contact"
+            className="group inline-flex w-fit items-center gap-3 border border-[#38342F] px-5 py-3 text-[10px] font-medium uppercase tracking-[0.13em] transition-colors hover:bg-[#38342F] hover:text-[#F4F1EA]"
+          >
+            Start a Project
+            <span className="transition-transform group-hover:translate-x-1">
+              →
+            </span>
+          </Link>
 
         </div>
 
-      </div>
-
-      {/* Bottom */}
-      <div className="border-t border-neutral-800">
-
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-xs text-neutral-500 md:flex-row md:items-center md:justify-between">
+        {/* Copyright */}
+        <div className="flex flex-col gap-3 pt-5 text-[10px] text-[#8B8176] sm:flex-row sm:items-center sm:justify-between">
 
           <p>
             © {new Date().getFullYear()} Signature Space Interio.
             All rights reserved.
           </p>
 
-          <div className="flex gap-6">
-            <Link href="/privacy-policy" className="hover:text-white">
+          <div className="flex gap-5">
+            <Link
+              href="/privacy-policy"
+              className="transition-colors hover:text-[#38342F]"
+            >
               Privacy Policy
             </Link>
 
-            <Link href="/terms" className="hover:text-white">
-              Terms
+            <Link
+              href="/terms"
+              className="transition-colors hover:text-[#38342F]"
+            >
+              Terms & Conditions
             </Link>
           </div>
 
         </div>
 
       </div>
-
     </footer>
   );
 }

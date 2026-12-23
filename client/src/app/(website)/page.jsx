@@ -1,37 +1,13 @@
 
-const BRAND = {
-  cream: "#F7F4EA",
-  sage: "#87A96B",
-  brown: "#5A3E2B",
-  orange: "#D5851F",
-};
+import Image from "next/image";
+import Link from "next/link";
 
-const projectImage = "/images/interior%20by%20rj.jpg";
+import HeroSection from "@/components/website/HeroSection";
+import IntroSection from "@/components/website/IntroSection";
+import ProjectsSection from "@/components/website/ProjectsSection";
+import ProjectPhilosophy from "@/components/website/ProjectPhilosophy";
 
-const projects = [
-  {
-    number: "01",
-    title: "The Modern Residence",
-    category: "RESIDENTIAL INTERIOR",
-    image: projectImage,
-    size: "large",
-  },
-  {
-    number: "02",
-    title: "The Luxury Living",
-    category: "LUXURY INTERIOR",
-    image: projectImage,
-    size: "small",
-  },
-  {
-    number: "03",
-    title: "Contemporary Spaces",
-    category: "HOME INTERIOR",
-    image: projectImage,
-    size: "small",
-  },
-];
-
+// Services data
 const services = [
   {
     number: "01",
@@ -59,6 +35,7 @@ const services = [
   },
 ];
 
+// Why choose us data
 const reasons = [
   "Personalized design approach",
   "Professional 3D visualization",
@@ -68,391 +45,281 @@ const reasons = [
   "Dedicated design support",
 ];
 
+// Design process data
 const steps = [
   {
     number: "01",
     title: "Discover",
-    description: "Understanding your lifestyle, needs and design vision.",
+    description:
+      "Understanding your lifestyle, needs and design vision.",
   },
   {
     number: "02",
     title: "Concept",
-    description: "Creating a design direction that feels uniquely yours.",
+    description:
+      "Creating a design direction that feels uniquely yours.",
   },
   {
     number: "03",
     title: "Refine",
-    description: "Perfecting layouts, materials, finishes and details.",
+    description:
+      "Perfecting layouts, materials, finishes and details.",
   },
   {
     number: "04",
     title: "Create",
-    description: "Bringing the approved design vision to life.",
+    description:
+      "Bringing the approved design vision to life.",
   },
 ];
 
-function Eyebrow({ children }) {
+// Reusable section label
+function SectionLabel({ children, light = false }) {
   return (
-    <p className="text-[10px] font-semibold uppercase tracking-[4px] text-[#D5851F]">
+    <p
+      className={`text-[10px] font-medium uppercase tracking-[0.2em] ${
+        light ? "text-[#C0A98C]" : "text-[#A18B70]"
+      }`}
+    >
       {children}
     </p>
   );
 }
 
-function SectionHeading({ eyebrow, title, description, centered = false }) {
-  return (
-    <div className={centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.12] tracking-tight text-[#5A3E2B] sm:text-5xl lg:text-6xl">
-        {title}
-      </h2>
-      {description && (
-        <p className="mt-5 text-sm leading-8 text-[#5A3E2B]/80 sm:text-base">
-          {description}
-        </p>
-      )}
-    </div>
-  );
-}
-
+// Homepage
 export default function HomePage() {
   return (
-    <main className="overflow-hidden bg-[#F7F4EA]">
+    <main className="overflow-hidden bg-[#F4F1EA] text-[#38342F]">
 
-      {/* HERO SECTION */}
-      <section className="relative min-h-[680px] bg-[#F7F4EA] lg:min-h-[760px]">
-        <div className="mx-auto grid min-h-[680px] max-w-[1440px] items-center gap-10 px-5 py-16 sm:px-10 lg:min-h-[760px] lg:grid-cols-[0.9fr_1.1fr] lg:px-16">
+      {/* 01. Hero */}
+      <HeroSection />
 
-          <div className="relative z-10 py-8 lg:py-16">
-            <Eyebrow>INTERIOR DESIGN STUDIO · JAIPUR</Eyebrow>
+      {/* 02. Introduction */}
+      <IntroSection />
 
-            <h1 className="mt-7 max-w-[650px] font-serif text-5xl font-medium leading-[1.08] tracking-tight text-[#5A3E2B] sm:text-6xl lg:text-[76px]">
-              Spaces that
-              <br />
-              <span className="italic text-[#87A96B]">feel like</span>
-              <br />
-              they belong.
-            </h1>
+      {/* 03. Selected Projects */}
+      <ProjectsSection />
 
-            <p className="mt-7 max-w-[430px] text-sm leading-8 text-[#5A3E2B]/80 sm:text-base">
-              We create thoughtful interiors where timeless aesthetics
-              meet the way you live, work and experience life.
-            </p>
+      {/* 04. Project Philosophy */}
+      <ProjectPhilosophy />
 
-            <div className="mt-9 flex flex-wrap items-center gap-5">
-              <a
-                href="/projects"
-                className="inline-flex items-center gap-4 bg-[#5A3E2B] px-7 py-4 text-xs font-semibold uppercase tracking-[1.5px] text-[#F7F4EA] transition hover:bg-[#87A96B]"
-              >
-                Explore Our Work <span>↗</span>
-              </a>
+      {/* 05. Services */}
+      <section
+        id="services"
+        className="bg-[#F4F1EA] px-5 py-14 sm:px-8 md:py-16 lg:px-14"
+      >
+        <div className="mx-auto max-w-7xl">
 
-              <a
-                href="/contact"
-                className="border-b border-[#5A3E2B] pb-2 text-xs font-semibold uppercase tracking-[1.5px] text-[#5A3E2B] transition hover:text-[#D5851F]"
-              >
-                Let's Talk
-              </a>
-            </div>
+          <div className="mb-8 max-w-xl">
+            <SectionLabel>What We Do</SectionLabel>
 
-            <div className="mt-16 flex items-center gap-4">
-              <span className="h-px w-12 bg-[#D5851F]" />
-              <p className="text-[10px] uppercase tracking-[3px] text-[#5A3E2B]">
-                Designed with intention
-              </p>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="absolute -right-4 -top-4 h-full w-full border border-[#87A96B] sm:-right-6 sm:-top-6" />
-
-            <div className="relative h-[430px] overflow-hidden sm:h-[550px] lg:h-[640px]">
-              <img
-                src={projectImage}
-                alt="Signature Space Interio interior design"
-                className="h-full w-full object-cover"
-              />
-
-              <div className="absolute bottom-0 left-0 right-0 bg-[#5A3E2B]/80 p-6 sm:p-8">
-                <p className="text-[10px] uppercase tracking-[3px] text-[#D5851F]">
-                  Signature Space Interio
-                </p>
-                <p className="mt-2 font-serif text-2xl text-[#F7F4EA] sm:text-3xl">
-                  A space of your own.
-                </p>
-              </div>
-            </div>
-
-            <div className="absolute -bottom-8 -left-5 hidden h-20 w-20 items-center justify-center rounded-full bg-[#87A96B] text-center text-xs font-semibold uppercase tracking-wider text-[#F7F4EA] sm:flex">
-              Design
-              <br />
-              Studio
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* INTRODUCTION */}
-      <section className="border-y border-[#5A3E2B]/10 bg-[#F7F4EA] px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
-        <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
-          <Eyebrow>OUR PHILOSOPHY</Eyebrow>
-
-          <div>
-            <h2 className="font-serif text-3xl leading-snug text-[#5A3E2B] sm:text-4xl lg:text-5xl">
-              Good design is not just about how a space looks.
-              <span className="italic text-[#87A96B]">
-                {" "}It's about how it makes you feel.
+            <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
+              Designing spaces,
+              <span className="italic text-[#A18B70]">
+                {" "}beautifully.
               </span>
             </h2>
 
-            <div className="mt-8 flex justify-end">
-              <a
-                href="/about"
-                className="border-b border-[#D5851F] pb-2 text-xs font-semibold uppercase tracking-[2px] text-[#5A3E2B] hover:text-[#D5851F]"
-              >
-                Discover Our Story ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PROJECTS */}
-      <section className="bg-[#F7F4EA] px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
-        <div className="mx-auto max-w-[1200px]">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading
-              eyebrow="A FEW OF OUR FAVOURITES"
-              title={<>Spaces with <span className="italic text-[#87A96B]">character.</span></>}
-              description="A glimpse into the spaces we imagine, plan and bring to life."
-            />
-
-            <a
-              href="/projects"
-              className="mb-2 whitespace-nowrap border-b border-[#D5851F] pb-2 text-xs font-semibold uppercase tracking-[2px] text-[#5A3E2B] hover:text-[#D5851F]"
-            >
-              View All Projects ↗
-            </a>
+            <p className="mt-3 max-w-md text-sm leading-6 text-[#71695F]">
+              From the first idea to the smallest detail, we bring
+              clarity and creativity to every space.
+            </p>
           </div>
 
-          <div className="mt-14 grid gap-8 md:grid-cols-2">
-            {projects.map((project, index) => (
-              <a
-                href="/projects"
-                key={project.number}
-                className={`group block ${
-                  index === 0 ? "md:row-span-2" : ""
-                }`}
-              >
-                <div
-                  className={`relative overflow-hidden bg-[#87A96B]/20 ${
-                    index === 0 ? "h-[520px] lg:h-[650px]" : "h-[300px] lg:h-[310px]"
-                  }`}
-                >
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-
-                  <span className="absolute left-5 top-5 bg-[#F7F4EA] px-4 py-2 text-[10px] font-semibold tracking-[2px] text-[#5A3E2B]">
-                    {project.number}
-                  </span>
-
-                  <span className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#F7F4EA] text-xl text-[#5A3E2B] transition group-hover:bg-[#87A96B] group-hover:text-[#F7F4EA]">
-                    ↗
-                  </span>
-                </div>
-
-                <div className="mt-5 flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[2px] text-[#D5851F]">
-                      {project.category}
-                    </p>
-                    <h3 className="mt-2 font-serif text-2xl text-[#5A3E2B]">
-                      {project.title}
-                    </h3>
-                  </div>
-                  <span className="mt-2 text-xs text-[#5A3E2B]/70">
-                    Jaipur
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="bg-[#87A96B]/15 px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
-        <div className="mx-auto max-w-[1200px]">
-          <SectionHeading
-            eyebrow="WHAT WE DO"
-            title={<>Designing spaces, <span className="italic text-[#87A96B]">beautifully.</span></>}
-            description="From the first idea to the smallest detail, we bring clarity and creativity to every space."
-          />
-
-          <div className="mt-14 border-t border-[#5A3E2B]/20">
+          <div className="border-t border-[#38342F]/20">
             {services.map((service) => (
-              <a
+              <Link
                 href="/services"
                 key={service.number}
-                className="group grid gap-4 border-b border-[#5A3E2B]/20 py-7 transition md:grid-cols-[80px_1fr_1fr_40px] md:items-center"
+                className="group grid gap-2 border-b border-[#38342F]/20 py-5 transition-colors md:grid-cols-[60px_1fr_1fr_24px] md:items-center md:gap-5"
               >
-                <span className="text-xs tracking-[2px] text-[#D5851F]">
+                <span className="text-[10px] tracking-wider text-[#A18B70]">
                   {service.number}
                 </span>
 
-                <h3 className="font-serif text-2xl text-[#5A3E2B] transition group-hover:translate-x-2 group-hover:text-[#87A96B] sm:text-3xl">
+                <h3 className="font-serif text-xl transition-colors group-hover:text-[#A18B70] sm:text-2xl">
                   {service.title}
                 </h3>
 
-                <p className="max-w-md text-sm leading-7 text-[#5A3E2B]/80">
+                <p className="max-w-md text-xs leading-6 text-[#71695F]">
                   {service.description}
                 </p>
 
-                <span className="text-2xl text-[#5A3E2B] transition group-hover:translate-x-2 group-hover:text-[#D5851F]">
+                <span className="text-lg transition-transform group-hover:translate-x-1">
                   ↗
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
 
-          <div className="mt-9">
-            <a
-              href="/services"
-              className="text-xs font-semibold uppercase tracking-[2px] text-[#5A3E2B] hover:text-[#D5851F]"
-            >
-              Explore All Services →
-            </a>
-          </div>
+          <Link
+            href="/services"
+            className="mt-6 inline-flex border-b border-[#38342F] pb-1 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-[#A18B70]"
+          >
+            Explore All Services ↗
+          </Link>
+
         </div>
       </section>
 
-      {/* WHY US */}
-      <section className="bg-[#F7F4EA] px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
-        <div className="mx-auto grid max-w-[1200px] gap-14 lg:grid-cols-2 lg:items-center">
-          <div>
-            <Eyebrow>THE SIGNATURE DIFFERENCE</Eyebrow>
+      {/* 06. Why Choose Us */}
+      <section className="bg-[#DED5C8] px-5 py-14 sm:px-8 md:py-16 lg:px-14">
+        <div className="mx-auto grid max-w-7xl gap-9 md:grid-cols-2 md:items-center md:gap-12">
 
-            <h2 className="mt-6 font-serif text-4xl leading-tight text-[#5A3E2B] sm:text-5xl lg:text-6xl">
+          <div>
+            <SectionLabel>The Signature Difference</SectionLabel>
+
+            <h2 className="mt-3 max-w-md font-serif text-3xl leading-[1.2] sm:text-4xl lg:text-[42px]">
               Your vision.
               <br />
-              Our <span className="italic text-[#87A96B]">attention.</span>
+              Our <span className="italic text-[#A18B70]">attention.</span>
               <br />
               Every detail.
             </h2>
 
-            <p className="mt-7 max-w-md text-sm leading-8 text-[#5A3E2B]/80">
+            <p className="mt-4 max-w-md text-sm leading-7 text-[#71695F]">
               Every project deserves a thoughtful approach.
               We balance beauty, comfort and functionality
               to create interiors that feel right.
             </p>
 
-            <a
+            <Link
               href="/about"
-              className="mt-8 inline-flex items-center gap-4 bg-[#5A3E2B] px-7 py-4 text-xs font-semibold uppercase tracking-[1.5px] text-[#F7F4EA] transition hover:bg-[#87A96B]"
+              className="mt-6 inline-flex items-center gap-3 border-b border-[#38342F] pb-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-[#A18B70]"
             >
               More About Us ↗
-            </a>
+            </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-6">
             {reasons.map((reason, index) => (
-              <div key={reason} className="border-t border-[#87A96B] pt-5">
-                <span className="font-serif text-3xl italic text-[#D5851F]">
+              <div
+                key={reason}
+                className="border-t border-[#A18B70] pt-3"
+              >
+                <span className="font-serif text-2xl italic text-[#A18B70]">
                   0{index + 1}
                 </span>
-                <h3 className="mt-4 text-sm font-semibold leading-6 text-[#5A3E2B]">
+
+                <h3 className="mt-2 text-xs font-medium leading-5 text-[#38342F] sm:text-sm">
                   {reason}
                 </h3>
               </div>
             ))}
           </div>
+
         </div>
       </section>
 
-      {/* FOUNDER */}
-      <section className="bg-[#5A3E2B] px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
-        <div className="mx-auto grid max-w-[1100px] items-center gap-12 md:grid-cols-[0.85fr_1.15fr]">
-          <div className="relative mx-auto w-full max-w-[390px]">
-            <div className="absolute -bottom-4 -left-4 h-full w-full border border-[#D5851F]" />
-            <div className="relative flex aspect-[4/5] items-center justify-center bg-[#87A96B]">
-              <span className="font-serif text-8xl italic text-[#F7F4EA]">
-                RJ
-              </span>
+      {/* 07. Founder - Meet Rahul */}
+      <section className="bg-[#38342F] px-5 py-14 text-[#F4F1EA] sm:px-8 md:py-16 lg:px-14">
+        <div className="mx-auto grid max-w-6xl items-center gap-9 md:grid-cols-[0.85fr_1.15fr] md:gap-14">
+
+          {/* Rahul's Image */}
+          <div className="relative mx-auto w-full max-w-[340px]">
+            {/* Decorative Border */}
+            <div className="absolute -bottom-3 -left-3 h-full w-full border border-[#A18B70]" />
+
+            {/* Founder Photo */}
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#A18B70]">
+              <Image
+                src="/images/rahul ji.jpeg"
+                alt="Rahul Jangir - Founder of Signature Space Interio"
+                fill
+                sizes="(max-width: 768px) 100vw, 340px"
+                className="object-cover object-center"
+              />
             </div>
           </div>
 
-          <div className="md:pl-10">
-            <Eyebrow>THE MIND BEHIND THE DESIGNS</Eyebrow>
+          {/* Founder Details */}
+          <div>
+            <SectionLabel light>
+              The Mind Behind The Designs
+            </SectionLabel>
 
-            <h2 className="mt-6 font-serif text-4xl leading-tight text-[#F7F4EA] sm:text-5xl lg:text-6xl">
+            <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl lg:text-[46px]">
               Meet Rahul
-              <br />
-              <span className="italic text-[#87A96B]">Jangir.</span>
+              <span className="block italic text-[#C0A98C]">
+                Jangir.
+              </span>
             </h2>
 
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[2px] text-[#D5851F]">
+            <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.16em] text-[#C0A98C]">
               Interior Designer & Creative Director
             </p>
 
-            <p className="mt-7 max-w-lg text-sm leading-8 text-[#F7F4EA]/85">
+            <p className="mt-5 max-w-lg text-sm leading-7 text-[#F4F1EA]/75">
               With a passion for architecture, interiors and thoughtful
               spatial design, Rahul Jangir focuses on creating spaces
               that bring together visual character and everyday
               functionality.
             </p>
 
-            <a
+            <Link
               href="/about"
-              className="mt-8 inline-flex border-b border-[#D5851F] pb-2 text-xs font-semibold uppercase tracking-[2px] text-[#F7F4EA] hover:text-[#D5851F]"
+              className="mt-6 inline-flex border-b border-[#C0A98C] pb-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-[#C0A98C]"
             >
               Know Our Story ↗
-            </a>
+            </Link>
           </div>
+
         </div>
       </section>
 
-      {/* DESIGN PROCESS */}
-      <section className="bg-[#F7F4EA] px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
-        <div className="mx-auto max-w-[1200px]">
-          <SectionHeading
-            eyebrow="HOW WE WORK"
-            title={<>A thoughtful journey, <span className="italic text-[#87A96B]">step by step.</span></>}
-            centered
-          />
+      {/* 08. Design Process */}
+      <section className="bg-[#F4F1EA] px-5 py-14 sm:px-8 md:py-16 lg:px-14">
+        <div className="mx-auto max-w-7xl">
 
-          <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mx-auto mb-9 max-w-xl text-center">
+            <SectionLabel>How We Work</SectionLabel>
+
+            <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
+              A thoughtful journey,
+              <span className="italic text-[#A18B70]">
+                {" "}step by step.
+              </span>
+            </h2>
+          </div>
+
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step) => (
-              <div key={step.number} className="border-t border-[#87A96B] pt-6">
-                <span className="font-serif text-4xl italic text-[#D5851F]">
+              <div
+                key={step.number}
+                className="border-t border-[#A18B70] pt-4"
+              >
+                <span className="font-serif text-3xl italic text-[#A18B70]">
                   {step.number}
                 </span>
-                <h3 className="mt-6 font-serif text-2xl text-[#5A3E2B]">
+
+                <h3 className="mt-3 font-serif text-xl">
                   {step.title}
                 </h3>
-                <p className="mt-4 text-sm leading-7 text-[#5A3E2B]/80">
+
+                <p className="mt-2 text-xs leading-6 text-[#71695F]">
                   {step.description}
                 </p>
               </div>
             ))}
           </div>
+
         </div>
       </section>
 
-      {/* JAIPUR */}
-      <section className="bg-[#87A96B]/15 px-5 py-20 sm:px-10 lg:px-16 lg:py-24">
-        <div className="mx-auto max-w-[900px] text-center">
-          <Eyebrow>ROOTED IN JAIPUR</Eyebrow>
+      {/* 09. Jaipur */}
+      <section className="bg-[#DED5C8] px-5 py-14 text-center sm:px-8 md:py-16">
+        <div className="mx-auto max-w-3xl">
 
-          <h2 className="mt-5 font-serif text-4xl leading-tight text-[#5A3E2B] sm:text-5xl lg:text-6xl">
+          <SectionLabel>Rooted In Jaipur</SectionLabel>
+
+          <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
             Thoughtful interiors
-            <br />
-            <span className="italic text-[#87A96B]">across Jaipur.</span>
+            <span className="block italic text-[#A18B70]">
+              across Jaipur.
+            </span>
           </h2>
 
-          <p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-[#5A3E2B]/80 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#71695F]">
             Signature Space Interio offers residential and commercial
             interior design services in Jaipur. From apartments and
             villas to offices and commercial spaces, we believe every
@@ -460,48 +327,54 @@ export default function HomePage() {
             personal and purposeful.
           </p>
 
-          <a
+          <Link
             href="/contact"
-            className="mt-9 inline-flex items-center gap-4 border-b border-[#D5851F] pb-2 text-xs font-semibold uppercase tracking-[2px] text-[#5A3E2B] hover:text-[#D5851F]"
+            className="mt-6 inline-flex border-b border-[#38342F] pb-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-[#A18B70]"
           >
             Discuss Your Project ↗
-          </a>
+          </Link>
+
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="bg-[#F7F4EA] px-5 py-24 sm:px-10 lg:px-16 lg:py-32">
-        <div className="mx-auto max-w-[1000px] text-center">
-          <Eyebrow>LET'S CREATE SOMETHING MEANINGFUL</Eyebrow>
+      {/* 10. Final CTA */}
+      <section className="bg-[#F4F1EA] px-5 py-16 text-center sm:px-8 md:py-20">
+        <div className="mx-auto max-w-3xl">
 
-          <h2 className="mt-6 font-serif text-5xl font-medium leading-[1.1] text-[#5A3E2B] sm:text-6xl lg:text-7xl">
+          <SectionLabel>
+            Let's Create Something Meaningful
+          </SectionLabel>
+
+          <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">
             Your space.
-            <br />
-            <span className="italic text-[#87A96B]">Your story.</span>
+            <span className="block italic text-[#A18B70]">
+              Your story.
+            </span>
           </h2>
 
-          <p className="mx-auto mt-7 max-w-xl text-sm leading-8 text-[#5A3E2B]/80">
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#71695F]">
             Have a space in mind? Let's talk about your ideas
             and create something that feels truly yours.
           </p>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a
               href="https://wa.me/917340369704"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#5A3E2B] px-8 py-4 text-xs font-semibold uppercase tracking-[1.5px] text-[#F7F4EA] transition hover:bg-[#87A96B]"
+              className="bg-[#38342F] px-6 py-3 text-[10px] font-medium uppercase tracking-[0.16em] text-[#F4F1EA] transition-colors hover:bg-[#A18B70]"
             >
               WhatsApp Us ↗
             </a>
 
             <a
               href="tel:+917340369704"
-              className="border border-[#5A3E2B] px-8 py-4 text-xs font-semibold uppercase tracking-[1.5px] text-[#5A3E2B] transition hover:bg-[#87A96B] hover:text-[#F7F4EA]"
+              className="border border-[#38342F] px-6 py-3 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors hover:bg-[#DED5C8]"
             >
               Call Now
             </a>
           </div>
+
         </div>
       </section>
 

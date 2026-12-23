@@ -1,7 +1,15 @@
-import React from 'react'
+import ProjectsHero from "@/components/website/ProjectsHero";
+import ProjectsSection from "@/components/website/ProjectsSection";
+import ProjectPhilosophy from "@/components/website/ProjectPhilosophy";
+import ProjectCTA from "@/components/website/ProjectCTA";
 
-export default function page() {
+export default function ProjectsPage() {
   return (
-    <div>page</div>
-  )
+    <main>
+      <ProjectsHero />
+      <ProjectsSection variant="projects" />
+      <ProjectPhilosophy />
+      <ProjectCTA />
+    </main>
+  );
 }
