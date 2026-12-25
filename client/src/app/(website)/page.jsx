@@ -6,34 +6,7 @@ import HeroSection from "@/components/website/HeroSection";
 import IntroSection from "@/components/website/IntroSection";
 import ProjectsSection from "@/components/website/ProjectsSection";
 import ProjectPhilosophy from "@/components/website/ProjectPhilosophy";
-
-// Services data
-const services = [
-  {
-    number: "01",
-    title: "Residential Interiors",
-    description:
-      "Thoughtfully designed homes that reflect your personality and lifestyle.",
-  },
-  {
-    number: "02",
-    title: "Commercial Interiors",
-    description:
-      "Functional and inspiring spaces designed for businesses and workplaces.",
-  },
-  {
-    number: "03",
-    title: "Space Planning",
-    description:
-      "Intelligent layouts that make every corner feel purposeful.",
-  },
-  {
-    number: "04",
-    title: "3D Visualization",
-    description:
-      "A detailed preview of your future space before execution.",
-  },
-];
+import ServicesList from "@/components/website/services/ServicesList";
 
 // Why choose us data
 const reasons = [
@@ -77,9 +50,8 @@ const steps = [
 function SectionLabel({ children, light = false }) {
   return (
     <p
-      className={`text-[10px] font-medium uppercase tracking-[0.2em] ${
-        light ? "text-[#C0A98C]" : "text-[#A18B70]"
-      }`}
+      className={`text-[10px] font-medium uppercase tracking-[0.2em] ${light ? "text-[#C0A98C]" : "text-[#A18B70]"
+        }`}
     >
       {children}
     </p>
@@ -104,63 +76,7 @@ export default function HomePage() {
       <ProjectPhilosophy />
 
       {/* 05. Services */}
-      <section
-        id="services"
-        className="bg-[#F4F1EA] px-5 py-14 sm:px-8 md:py-16 lg:px-14"
-      >
-        <div className="mx-auto max-w-7xl">
-
-          <div className="mb-8 max-w-xl">
-            <SectionLabel>What We Do</SectionLabel>
-
-            <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
-              Designing spaces,
-              <span className="italic text-[#A18B70]">
-                {" "}beautifully.
-              </span>
-            </h2>
-
-            <p className="mt-3 max-w-md text-sm leading-6 text-[#71695F]">
-              From the first idea to the smallest detail, we bring
-              clarity and creativity to every space.
-            </p>
-          </div>
-
-          <div className="border-t border-[#38342F]/20">
-            {services.map((service) => (
-              <Link
-                href="/services"
-                key={service.number}
-                className="group grid gap-2 border-b border-[#38342F]/20 py-5 transition-colors md:grid-cols-[60px_1fr_1fr_24px] md:items-center md:gap-5"
-              >
-                <span className="text-[10px] tracking-wider text-[#A18B70]">
-                  {service.number}
-                </span>
-
-                <h3 className="font-serif text-xl transition-colors group-hover:text-[#A18B70] sm:text-2xl">
-                  {service.title}
-                </h3>
-
-                <p className="max-w-md text-xs leading-6 text-[#71695F]">
-                  {service.description}
-                </p>
-
-                <span className="text-lg transition-transform group-hover:translate-x-1">
-                  ↗
-                </span>
-              </Link>
-            ))}
-          </div>
-
-          <Link
-            href="/services"
-            className="mt-6 inline-flex border-b border-[#38342F] pb-1 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-[#A18B70]"
-          >
-            Explore All Services ↗
-          </Link>
-
-        </div>
-      </section>
+      <ServicesList variant="home" />
 
       {/* 06. Why Choose Us */}
       <section className="bg-[#DED5C8] px-5 py-14 sm:px-8 md:py-16 lg:px-14">

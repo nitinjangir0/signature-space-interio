@@ -3,83 +3,139 @@ import Link from "next/link";
 
 const navigation = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
+  { label: "Projects", href: "/projects" },
+  { label: "Process", href: "/process" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
+  { label: "About Us", href: "/about" },
 ];
 
 const services = [
   "Residential Interiors",
+  "Luxury Villa Interiors",
   "Commercial Interiors",
+  "Modular Kitchen",
   "Space Planning",
   "3D Visualization",
-  "Furniture Design",
-  "Turnkey Projects",
 ];
 
-const socialLinks = [
-  { label: "Instagram", short: "IG", href: "https://www.instagram.com/" },
-  { label: "Facebook", short: "FB", href: "https://www.facebook.com/" },
-  { label: "LinkedIn", short: "IN", href: "https://www.linkedin.com/" },
-];
+const instagramUrl =
+  "https://www.instagram.com/signaturespace.interio/";
+
+const email = "signature.spaceinterior04@gmail.com";
+
+function InstagramIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="18" cy="6" r="0.5" fill="currentColor" />
+    </svg>
+  );
+}
+
+function ExternalIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M7 7h10v10" />
+    </svg>
+  );
+}
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="relative w-full border-t border-[#A18B70]/50 bg-[#F4F1EA] text-[#38342F]">
+    <footer className="w-full border-t border-[#66594D] bg-[#302B26] text-[#F4F1EA]">
 
-      <div className="mx-auto max-w-7xl px-5 pt-7 pb-8 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-7xl px-5 pt-7 sm:px-8 sm:pt-9 lg:px-14">
 
-        {/* Main footer */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-9 border-b border-[#DED5C8] pb-10 md:grid-cols-4 md:gap-8">
+        {/* Main Footer */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-7 border-b border-[#66594D]/70 pb-7 md:grid-cols-4 md:gap-8 lg:gap-12">
 
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
 
             <Link href="/" className="inline-block">
-              <h2 className="font-serif text-xl tracking-[0.13em]">
+              <h2 className="font-serif text-[22px] font-medium tracking-[0.08em] text-[#F4F1EA]">
                 SIGNATURE
               </h2>
 
-              <p className="mt-1 text-[9px] uppercase tracking-[0.3em] text-[#A18B70]">
+              <p className="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.27em] text-[#C0A98C]">
                 Space Interio
               </p>
             </Link>
 
-            <p className="mt-4 max-w-[240px] text-xs leading-6 text-[#71695F]">
-              Creating thoughtful interiors where timeless design,
-              comfort and functionality come together.
+            <p className="mt-3 max-w-[245px] text-[10px] leading-[1.7] text-[#C5BBB0] sm:text-[11px]">
+              Thoughtfully designed interiors that bring together
+              timeless aesthetics, comfort and functionality.
             </p>
 
-            <div className="mt-5 flex items-center gap-2">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex h-8 w-8 items-center justify-center border border-[#DED5C8] text-[9px] text-[#71695F] transition-colors hover:border-[#38342F] hover:bg-[#38342F] hover:text-[#F4F1EA]"
-                >
-                  {social.short}
-                </a>
-              ))}
+            {/* Instagram */}
+            <div className="mt-4">
+              <p className="mb-2 text-[8px] font-semibold uppercase tracking-[0.16em] text-[#C0A98C]">
+                Follow Our Journey
+              </p>
+
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Signature Space Interio on Instagram"
+                className="group inline-flex items-center gap-2.5 border border-[#66594D] px-2.5 py-2 transition-colors duration-200 hover:border-[#C0A98C] hover:bg-[#403831]"
+              >
+                <span className="flex h-7 w-7 items-center justify-center border border-[#66594D] text-[#C0A98C] transition-colors group-hover:border-[#C0A98C]">
+                  <InstagramIcon />
+                </span>
+
+                <span className="text-[9px] font-medium text-[#D4CCC2] transition-colors group-hover:text-white sm:text-[10px]">
+                  @signaturespace.interio
+                </span>
+
+                <span className="text-[#C0A98C]">
+                  <ExternalIcon />
+                </span>
+              </a>
             </div>
 
           </div>
 
           {/* Navigation */}
           <div>
-            <h3 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em]">
-              Explore
+            <h3 className="mb-3 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#F4F1EA] sm:text-[10px]">
+              Quick Links
             </h3>
 
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {navigation.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-xs text-[#71695F] transition-colors hover:text-[#A18B70]"
+                    className="inline-block text-[10px] text-[#C5BBB0] transition-colors hover:text-[#C0A98C] sm:text-[11px]"
                   >
                     {item.label}
                   </Link>
@@ -90,17 +146,19 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em]">
-              Services
+            <h3 className="mb-3 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#F4F1EA] sm:text-[10px]">
+              Our Services
             </h3>
 
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {services.map((service) => (
-                <li
-                  key={service}
-                  className="text-xs text-[#71695F]"
-                >
-                  {service}
+                <li key={service}>
+                  <Link
+                    href="/services"
+                    className="inline-block text-[10px] leading-[1.5] text-[#C5BBB0] transition-colors hover:text-[#C0A98C] sm:text-[11px]"
+                  >
+                    {service}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -108,44 +166,47 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em]">
+            <h3 className="mb-3 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#F4F1EA] sm:text-[10px]">
               Get In Touch
             </h3>
 
-            <div className="space-y-4 text-xs text-[#71695F]">
+            <div className="space-y-3">
 
+              {/* Phone */}
               <div>
-                <p className="mb-1 text-[9px] uppercase tracking-[0.14em] text-[#A18B70]">
+                <p className="mb-1 text-[8px] font-semibold uppercase tracking-[0.13em] text-[#C0A98C]">
                   Phone
                 </p>
 
                 <a
                   href="tel:+917340369704"
-                  className="transition-colors hover:text-[#38342F]"
+                  className="text-[10px] text-[#C5BBB0] transition-colors hover:text-white sm:text-[11px]"
                 >
-                  +91 73403 693704
+                  +91 73403 69704
                 </a>
               </div>
 
+              {/* Email */}
               <div>
-                <p className="mb-1 text-[9px] uppercase tracking-[0.14em] text-[#A18B70]">
+                <p className="mb-1 text-[8px] font-semibold uppercase tracking-[0.13em] text-[#C0A98C]">
                   Email
                 </p>
 
                 <a
-                  href="mailto:hello@signatureinterio.com"
-                  className="break-all transition-colors hover:text-[#38342F]"
+                  href={`mailto:${email}`}
+                  className="break-all text-[10px] leading-[1.6] text-[#C5BBB0] transition-colors hover:text-white sm:text-[11px]"
                 >
-                  hello@signatureinterio.com
+                  {email}
                 </a>
               </div>
 
+              {/* Location */}
               <div>
-                <p className="mb-1 text-[9px] uppercase tracking-[0.14em] text-[#A18B70]">
-                  Studio
+                <p className="mb-1 text-[8px] font-semibold uppercase tracking-[0.13em] text-[#C0A98C]">
+                  Location
                 </p>
 
-                <p className="leading-5">
+                <p className="text-[10px] leading-[1.6] text-[#C5BBB0] sm:text-[11px]">
                   Jaipur, Rajasthan, India
                 </p>
               </div>
@@ -156,53 +217,42 @@ export default function Footer() {
         </div>
 
         {/* Project CTA */}
-        <div className="flex flex-col gap-4 border-b border-[#DED5C8] py-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[#66594D]/70 py-5 sm:flex-row sm:items-center sm:justify-between sm:py-5">
 
           <div>
-            <h3 className="font-serif text-2xl sm:text-[27px]">
+            <h3 className="font-serif text-[19px] font-medium leading-tight text-[#F4F1EA] sm:text-[22px]">
               Let's create something meaningful.
             </h3>
 
-            <p className="mt-1 text-xs text-[#71695F]">
+            <p className="mt-1 text-[10px] leading-[1.6] text-[#C5BBB0] sm:text-[11px]">
               Have a space in mind? Let's bring your vision to life.
             </p>
           </div>
 
           <Link
             href="/contact"
-            className="group inline-flex w-fit items-center gap-3 border border-[#38342F] px-5 py-3 text-[10px] font-medium uppercase tracking-[0.13em] transition-colors hover:bg-[#38342F] hover:text-[#F4F1EA]"
+            className="group inline-flex min-h-9 w-fit shrink-0 items-center gap-3 bg-[#C0A98C] px-4 py-2.5 text-[8px] font-semibold uppercase tracking-[0.13em] text-[#302B26] transition-colors duration-200 hover:bg-[#D2BEA3] sm:text-[9px]"
           >
             Start a Project
-            <span className="transition-transform group-hover:translate-x-1">
-              →
-            </span>
+
+            <ExternalIcon />
           </Link>
 
         </div>
 
-        {/* Copyright */}
-        <div className="flex flex-col gap-3 pt-5 text-[10px] text-[#8B8176] sm:flex-row sm:items-center sm:justify-between">
+        {/* Bottom Footer */}
+        <div className="flex flex-col gap-2 py-3.5 text-[9px] text-[#B9AEA2] sm:flex-row sm:items-center sm:justify-between sm:gap-3">
 
-          <p>
-            © {new Date().getFullYear()} Signature Space Interio.
-            All rights reserved.
+          <p className="leading-[1.6]">
+            © {currentYear} Signature Space Interio. All rights reserved.
           </p>
 
-          <div className="flex gap-5">
-            <Link
-              href="/privacy-policy"
-              className="transition-colors hover:text-[#38342F]"
-            >
-              Privacy Policy
-            </Link>
-
-            <Link
-              href="/terms"
-              className="transition-colors hover:text-[#38342F]"
-            >
-              Terms & Conditions
-            </Link>
-          </div>
+          <p className="leading-[1.6]">
+            Designed & Developed by{" "}
+            <span className="font-semibold text-[#F4F1EA]">
+              Nitin Jangir
+            </span>
+          </p>
 
         </div>
 
