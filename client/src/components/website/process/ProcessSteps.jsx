@@ -1,4 +1,6 @@
 
+import Image from "next/image";
+
 const steps = [
   {
     number: "01",
@@ -79,105 +81,99 @@ const steps = [
 
 export default function ProcessSteps() {
   return (
-    <section className="bg-[#EAE4D9] px-5 py-12 text-[#38342F] sm:px-8 sm:py-16 lg:px-14 lg:py-20">
-
+    <section className="bg-[#EAE4D9] px-5 py-12 text-[#38342F] sm:px-8 sm:py-14 lg:px-14 lg:py-16">
       <div className="mx-auto max-w-7xl">
 
-        {/* Section Heading */}
-        <div className="mb-8 max-w-[570px] sm:mb-11">
-
-          <div className="mb-3 flex items-center gap-3">
+        {/* SECTION HEADING */}
+        <div className="mb-8 max-w-[570px] sm:mb-10">
+          <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-7 bg-[#A18B70]" />
 
-            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#A18B70]">
+            <p className="text-[10px] font-medium uppercase tracking-[0.19em] text-[#A18B70]">
               Our Working Process
             </p>
           </div>
 
-          <h2 className="font-serif text-[27px] font-medium leading-[1.18] tracking-[-0.02em] sm:text-[36px]">
+          <h2 className="font-serif text-[28px] font-medium leading-[1.18] tracking-tight sm:text-[36px] lg:text-[40px]">
             Five Steps to Your
             <span className="block text-[#A18B70]">
               Dream Space.
             </span>
           </h2>
 
-          <p className="mt-3 max-w-[470px] text-[11px] leading-[1.8] text-[#71695F] sm:text-[12px]">
+          <p className="mt-3 max-w-[470px] text-[12px] leading-[1.8] text-[#71695F] sm:text-[13px]">
             From the first conversation to the final handover, each
             stage is carefully planned to make your design journey
             clear, organised and meaningful.
           </p>
-
         </div>
 
-        {/* Steps */}
-        <div className="border-t border-[#CFC4B5]">
+        {/* PROCESS GRID */}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-7 border-t border-[#CFC4B5] pt-5 sm:gap-x-7 sm:gap-y-9 lg:grid-cols-1 lg:gap-0 lg:border-t-0 lg:pt-0">
 
-          {steps.map((step, index) => (
+          {steps.map((step) => (
             <article
               key={step.number}
-              className="grid grid-cols-1 gap-5 border-b border-[#CFC4B5] py-7 sm:py-9 lg:grid-cols-[0.65fr_1.1fr_1fr] lg:items-center lg:gap-10 lg:py-10"
+              className="min-w-0 lg:grid lg:grid-cols-[0.55fr_1.15fr_0.9fr] lg:items-center lg:gap-10 lg:border-t lg:border-[#CFC4B5] lg:py-9"
             >
 
-              {/* Step Number & Label */}
-              <div className="flex items-center justify-between lg:block">
-
+              {/* STEP NUMBER */}
+              <div className="mb-3 flex items-center justify-between lg:mb-0 lg:block">
                 <div>
-                  <span className="font-serif text-[34px] leading-none text-[#A18B70] sm:text-[42px]">
+                  <span className="font-serif text-[20px] leading-none text-[#A18B70] sm:text-[26px]">
                     {step.number}
                   </span>
 
-                  <p className="mt-2 text-[8px] font-semibold uppercase tracking-[0.2em] text-[#8D7962]">
+                  <p className="mt-1.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-[#8D7962] sm:text-[9px]">
                     {step.label}
                   </p>
                 </div>
 
-                <span className="text-[9px] text-[#8D7962] lg:mt-5 lg:block">
-                  STEP {step.number} / 05
+                <span className="text-[8px] text-[#8D7962] lg:mt-4 lg:block lg:text-[9px]">
+                  {step.number} / 05
                 </span>
-
               </div>
 
-              {/* Content */}
-              <div>
+              {/* STEP IMAGE */}
+              <div className="relative mb-3 aspect-[4/3] overflow-hidden bg-[#DED5C8] lg:order-3 lg:mb-0 lg:aspect-auto lg:h-[190px]">
+                <Image
+                  src={step.image}
+                  alt={step.imageAlt}
+                  fill
+                  sizes="(max-width: 1023px) 50vw, 30vw"
+                  className="object-cover transition-transform duration-500 hover:scale-[1.03]"
+                />
 
-                <h3 className="max-w-[380px] font-serif text-[21px] font-medium leading-[1.2] tracking-[-0.015em] sm:text-[25px]">
+                <div className="absolute bottom-2 left-2 bg-[#302B26]/65 px-2 py-1 sm:bottom-3 sm:left-3 sm:px-3">
+                  <span className="text-[8px] font-medium uppercase tracking-[0.12em] text-white">
+                    {step.label}
+                  </span>
+                </div>
+              </div>
+
+              {/* STEP CONTENT */}
+              <div className="lg:order-2">
+                <h3 className="font-serif text-[15px] font-medium leading-[1.25] tracking-tight sm:text-[19px] lg:text-[24px]">
                   {step.title}
                 </h3>
 
-                <p className="mt-3 max-w-[440px] text-[10px] leading-[1.85] text-[#71695F] sm:text-[11px]">
+                <p className="mt-2 text-[10px] leading-[1.7] text-[#71695F] sm:text-[11px] sm:leading-[1.8] lg:mt-3 lg:max-w-[440px] lg:text-[12px]">
                   {step.description}
                 </p>
 
-                <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2">
+                <div className="mt-3 grid grid-cols-1 gap-y-2 sm:grid-cols-2 sm:gap-x-3 lg:mt-4">
                   {step.details.map((detail) => (
                     <div
                       key={detail}
-                      className="flex items-start gap-2"
+                      className="flex items-start gap-1.5"
                     >
                       <span className="mt-[5px] h-1 w-1 shrink-0 bg-[#A18B70]" />
 
-                      <span className="text-[9px] leading-[1.6] text-[#625B53] sm:text-[10px]">
+                      <span className="text-[9px] leading-[1.5] text-[#625B53] sm:text-[10px]">
                         {detail}
                       </span>
                     </div>
                   ))}
-                </div>
-
-              </div>
-
-              {/* Image */}
-              <div className="relative h-[175px] overflow-hidden bg-[#DED5C8] sm:h-[230px] lg:h-[190px]">
-                <img
-                  src={step.image}
-                  alt={step.imageAlt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                />
-
-                <div className="absolute bottom-3 left-3 border border-white/40 bg-[#302B26]/60 px-3 py-1.5">
-                  <span className="text-[8px] font-medium uppercase tracking-[0.15em] text-white">
-                    {step.label}
-                  </span>
                 </div>
               </div>
 
@@ -190,4 +186,3 @@ export default function ProcessSteps() {
     </section>
   );
 }
-

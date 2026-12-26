@@ -2,139 +2,140 @@
 const timeline = [
   {
     number: "01",
-    title: "Consultation",
-    description: "Understanding your space, lifestyle and requirements.",
+    title: "First Conversation",
+    description:
+      "We connect with you to understand your vision, lifestyle, expectations and the purpose of your space.",
+    duration: "Initial Discussion",
   },
   {
     number: "02",
-    title: "Concept",
-    description: "Creating layouts and a design direction for your space.",
+    title: "Design Development",
+    description:
+      "Our team develops the design concept, space layouts and material direction according to your requirements.",
+    duration: "Planning & Design",
   },
   {
     number: "03",
-    title: "3D Visualisation",
-    description: "Previewing the design, materials and overall look.",
+    title: "Design Approval",
+    description:
+      "You review the proposed designs and 3D visualisations. We refine the details before moving ahead.",
+    duration: "Review & Finalisation",
   },
   {
     number: "04",
-    title: "Execution",
-    description: "Bringing the approved design to life with careful detailing.",
+    title: "Project Execution",
+    description:
+      "The approved design comes to life through coordinated execution, material selection and quality checks.",
+    duration: "On-site Implementation",
   },
   {
     number: "05",
-    title: "Handover",
-    description: "Reviewing the finished space and completing the project.",
+    title: "Final Handover",
+    description:
+      "We review the completed space, check the finishing details and hand over your thoughtfully designed interior.",
+    duration: "Completion",
   },
 ];
 
 export default function ProcessTimeline() {
   return (
-    <section className="bg-[#F4F1EA] px-5 py-12 text-[#38342F] sm:px-8 sm:py-16 lg:px-14 lg:py-[76px]">
-
+    <section className="bg-[#F4F1EA] px-5 py-12 text-[#38342F] sm:px-8 sm:py-14 lg:px-14 lg:py-16">
       <div className="mx-auto max-w-7xl">
 
-        {/* Heading */}
-        <div className="mb-9 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
-
+        {/* SECTION INTRO */}
+        <div className="mb-9 grid gap-4 sm:mb-11 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:gap-12">
           <div>
-            <div className="mb-3 flex items-center gap-3">
+            <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-7 bg-[#A18B70]" />
 
-              <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#A18B70]">
-                Project Journey
+              <p className="text-[10px] font-medium uppercase tracking-[0.19em] text-[#A18B70]">
+                Project Timeline
               </p>
             </div>
 
-            <h2 className="font-serif text-[27px] font-medium leading-[1.18] tracking-[-0.02em] sm:text-[35px]">
-              A Clear Path to
-              <span className="text-[#A18B70]"> Completion.</span>
+            <h2 className="max-w-[520px] font-serif text-[28px] font-medium leading-[1.18] tracking-tight sm:text-[36px] lg:text-[40px]">
+              A Clear Journey,
+              <span className="block text-[#A18B70]">
+                From Start to Finish.
+              </span>
             </h2>
           </div>
 
-          <p className="max-w-[350px] text-[10px] leading-[1.8] text-[#71695F] sm:text-[11px]">
-            Every stage follows a thoughtful sequence, keeping your
-            project organised from the initial conversation to the
-            final handover.
+          <p className="max-w-[430px] text-[12px] leading-[1.8] text-[#71695F] sm:text-[13px] lg:justify-self-end">
+            A well-organised process keeps every stage connected.
+            We maintain clear communication and thoughtful
+            coordination throughout your project.
           </p>
-
         </div>
 
-        {/* Desktop Timeline */}
-        <div className="hidden lg:block">
+        {/* TIMELINE */}
+        <div className="relative border-t border-[#D8CFC2]">
 
-          <div className="relative grid grid-cols-5">
+          {timeline.map((item, index) => (
+            <div
+              key={item.number}
+              className="grid grid-cols-[42px_1fr] gap-3 border-b border-[#D8CFC2] py-5 sm:grid-cols-[55px_1fr_180px] sm:gap-5 sm:py-6 lg:grid-cols-[75px_1fr_220px] lg:gap-8 lg:py-7"
+            >
 
-            {/* Connecting Line */}
-            <div className="absolute left-[10%] right-[10%] top-[17px] h-px bg-[#DED5C8]" />
-
-            {timeline.map((item) => (
-              <div key={item.number} className="relative pr-5">
-
-                <div className="relative z-10 flex h-[35px] w-[35px] items-center justify-center border border-[#A18B70] bg-[#F4F1EA] font-serif text-[11px] text-[#A18B70]">
+              {/* NUMBER */}
+              <div className="pt-0.5">
+                <span className="font-serif text-[20px] leading-none text-[#A18B70] sm:text-[24px] lg:text-[27px]">
                   {item.number}
-                </div>
-
-                <h3 className="mt-5 text-[13px] font-semibold text-[#38342F]">
-                  {item.title}
-                </h3>
-
-                <p className="mt-2 max-w-[190px] text-[10px] leading-[1.8] text-[#71695F]">
-                  {item.description}
-                </p>
-
+                </span>
               </div>
-            ))}
 
-          </div>
-
-        </div>
-
-        {/* Mobile & Tablet Timeline */}
-        <div className="lg:hidden">
-
-          <div className="relative space-y-0">
-
-            {/* Vertical Connecting Line */}
-            <div className="absolute bottom-7 left-[16px] top-5 w-px bg-[#DED5C8]" />
-
-            {timeline.map((item, index) => (
-              <div
-                key={item.number}
-                className={`relative flex gap-4 ${
-                  index === timeline.length - 1 ? "pb-0" : "pb-6"
-                }`}
-              >
-
-                {/* Number */}
-                <div className="relative z-10 flex h-[33px] w-[33px] shrink-0 items-center justify-center border border-[#A18B70] bg-[#F4F1EA] font-serif text-[10px] text-[#A18B70]">
-                  {item.number}
-                </div>
-
-                {/* Content */}
-                <div className="pt-0.5">
-                  <h3 className="text-[12px] font-semibold text-[#38342F] sm:text-[13px]">
+              {/* CONTENT */}
+              <div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h3 className="font-serif text-[17px] font-medium leading-tight sm:text-[20px] lg:text-[23px]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-1 max-w-[390px] text-[10px] leading-[1.75] text-[#71695F] sm:text-[11px]">
-                    {item.description}
-                  </p>
+                  {index === 0 && (
+                    <span className="bg-[#E6DED2] px-2 py-1 text-[8px] font-medium uppercase tracking-[0.12em] text-[#8D7962]">
+                      Begin
+                    </span>
+                  )}
+
+                  {index === timeline.length - 1 && (
+                    <span className="bg-[#E6DED2] px-2 py-1 text-[8px] font-medium uppercase tracking-[0.12em] text-[#8D7962]">
+                      Complete
+                    </span>
+                  )}
                 </div>
 
-              </div>
-            ))}
+                <p className="mt-2 max-w-[570px] text-[11px] leading-[1.8] text-[#71695F] sm:text-[12px]">
+                  {item.description}
+                </p>
 
-          </div>
+                {/* MOBILE STAGE LABEL */}
+                <p className="mt-2 text-[9px] font-medium uppercase tracking-[0.12em] text-[#A18B70] sm:hidden">
+                  {item.duration}
+                </p>
+              </div>
+
+              {/* DESKTOP STAGE LABEL */}
+              <div className="hidden items-center justify-end sm:flex">
+                <span className="text-right text-[10px] font-medium uppercase tracking-[0.13em] text-[#8D7962] lg:text-[11px]">
+                  {item.duration}
+                </span>
+              </div>
+
+            </div>
+          ))}
 
         </div>
 
-        {/* Bottom Note */}
-        <div className="mt-8 border-t border-[#DED5C8] pt-4 sm:mt-10 sm:pt-5">
-          <p className="text-[9px] leading-[1.7] text-[#8A8075] sm:text-[10px]">
-            Each project is unique. The sequence and coordination of
-            activities may vary depending on the scope and requirements
-            of the space.
+        {/* BOTTOM NOTE */}
+        <div className="mt-6 flex flex-col gap-2 sm:mt-7 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[10px] leading-[1.7] text-[#71695F] sm:text-[11px]">
+            Every project is unique. Timelines are planned according
+            to the scope and requirements of your space.
           </p>
+
+          <span className="text-[9px] font-medium uppercase tracking-[0.14em] text-[#A18B70]">
+            Thoughtfully Planned · Carefully Delivered
+          </span>
         </div>
 
       </div>

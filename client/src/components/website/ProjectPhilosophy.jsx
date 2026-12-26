@@ -1,109 +1,108 @@
 
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 const principles = [
   {
     number: "01",
     title: "Thoughtful Planning",
     description:
-      "Every space begins with understanding how it will be used, ensuring a balance between comfort, functionality and aesthetics.",
+      "Every space begins with understanding how it will be used, creating a natural balance between comfort, functionality and aesthetics.",
   },
   {
     number: "02",
     title: "Material & Detail",
     description:
-      "Carefully considered materials, textures and finishes bring depth, character and refinement to every interior.",
+      "Carefully selected materials, textures and finishes add depth, character and refinement to every interior.",
   },
   {
     number: "03",
     title: "Timeless Design",
     description:
-      "We focus on creating interiors that feel personal, balanced and elegant beyond changing design trends.",
+      "We create interiors that feel personal, balanced and elegant, designed to remain meaningful beyond changing trends.",
   },
 ];
 
 export default function ProjectPhilosophy() {
   return (
-    <section className="bg-[#F4F1EA] px-4 py-9 text-[#38342F] sm:px-8 sm:py-11 lg:px-14 lg:py-14">
-      <div className="mx-auto grid max-w-7xl items-center gap-7 sm:gap-9 lg:grid-cols-2 lg:gap-14">
+    <section className="bg-[#F4F1EA] px-5 py-10 text-[#38342F] sm:px-8 sm:py-12 lg:px-14 lg:py-16">
+      <div className="mx-auto grid max-w-[1250px] items-center gap-7 sm:gap-9 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
 
         {/* LEFT IMAGE */}
-        <div className="group relative aspect-[5/4] overflow-hidden bg-[#DED5C8] sm:aspect-[4/3] lg:aspect-[4/5]">
-
+        <div className="group relative aspect-[5/4] w-full overflow-hidden bg-[#DED5C8] sm:aspect-[5/3.8] lg:aspect-[4/4.5]">
           <Image
             src="/images/project-residential.png"
-            alt="Modern luxury residential interior by Signature Space Interio"
+            alt="Thoughtfully designed modern residential interior by Signature Space Interio"
             fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            sizes="(max-width: 1024px) 100vw, 48vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
           />
 
-          {/* IMAGE OVERLAY */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
 
           {/* IMAGE CAPTION */}
-          <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between sm:bottom-6 sm:left-6 sm:right-6">
+          <div className="absolute inset-x-4 bottom-4 flex items-end justify-between sm:inset-x-6 sm:bottom-6">
             <div className="border-l border-white/70 pl-3">
-              <p className="mb-1 text-[8px] uppercase tracking-[0.2em] text-white/75">
+              <p className="mb-1 text-[10px] font-medium uppercase tracking-[1.7px] text-white/75">
                 Design Philosophy
               </p>
 
-              <p className="font-serif text-base text-white sm:text-lg">
+              <p className="text-lg font-medium text-white sm:text-xl">
                 Spaces with meaning.
               </p>
             </div>
 
-            <span className="text-[8px] tracking-[0.16em] text-white/75">
+            <span className="text-[10px] font-medium tracking-[1.5px] text-white/80">
               SS — 01
             </span>
           </div>
         </div>
 
         {/* RIGHT CONTENT */}
-        <div className="lg:py-2">
+        <div className="min-w-0 lg:py-2">
 
           {/* EYEBROW */}
           <div className="mb-3 flex items-center gap-3">
-            <span className="h-px w-6 bg-[#A18B70]" />
+            <span className="h-px w-7 shrink-0 bg-[#A18B70]" />
 
-            <p className="text-[8px] font-medium uppercase tracking-[0.22em] text-[#A18B70] sm:text-[9px]">
+            <p className="text-[10px] font-semibold uppercase tracking-[1.8px] text-[#A18B70]">
               Our Design Philosophy
             </p>
           </div>
 
           {/* HEADING */}
-          <h2 className="mb-4 font-serif text-[27px] leading-[1.2] tracking-tight sm:text-3xl lg:text-[38px]">
+          <h2 className="max-w-xl text-[29px] font-medium leading-[1.13] tracking-[-0.9px] sm:text-[36px] lg:text-[42px]">
             Beyond beautiful.
-            <br />
-            <span className="italic text-[#A18B70]">
+            <span className="mt-1 block text-[#A18B70]">
               Designed with purpose.
             </span>
           </h2>
 
           {/* DESCRIPTION */}
-          <p className="mb-6 max-w-lg text-[10px] leading-[1.8] text-[#71695F] sm:text-[11px]">
+          <p className="mt-4 max-w-xl text-[12px] leading-[1.85] text-[#71695F] sm:mt-5 sm:text-[13px]">
             We believe exceptional interiors are created when thoughtful
             planning, meaningful details and individual expression come
-            together in harmony.
+            together. Every decision has a purpose, shaping spaces that
+            feel comfortable, functional and truly personal.
           </p>
 
           {/* PRINCIPLES */}
-          <div className="border-t border-[#A18B70]/40">
+          <div className="mt-6 border-t border-[#DED5C8] sm:mt-7">
             {principles.map((item) => (
               <div
                 key={item.number}
-                className="grid grid-cols-[24px_1fr] gap-3 border-b border-[#A18B70]/40 py-4 sm:grid-cols-[30px_1fr] sm:gap-4 sm:py-5"
+                className="grid grid-cols-[28px_minmax(0,1fr)] gap-3 border-b border-[#DED5C8] py-4 sm:grid-cols-[34px_minmax(0,1fr)] sm:gap-4 sm:py-[18px]"
               >
-                <span className="pt-1 text-[8px] tracking-wider text-[#A18B70]">
+                <span className="pt-1 text-[10px] font-semibold tracking-wider text-[#A18B70]">
                   {item.number}
                 </span>
 
-                <div>
-                  <h3 className="mb-1.5 font-serif text-base tracking-tight sm:text-lg">
+                <div className="min-w-0">
+                  <h3 className="text-[16px] font-medium leading-tight tracking-[-0.2px] text-[#38342F] sm:text-[17px]">
                     {item.title}
                   </h3>
 
-                  <p className="max-w-md text-[9px] leading-[1.8] text-[#71695F] sm:text-[10px]">
+                  <p className="mt-1.5 max-w-lg text-[11px] leading-[1.8] text-[#71695F] sm:text-xs">
                     {item.description}
                   </p>
                 </div>
@@ -111,6 +110,18 @@ export default function ProjectPhilosophy() {
             ))}
           </div>
 
+          {/* BOTTOM NOTE */}
+          <div className="mt-5 flex items-center justify-between gap-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[1.3px] text-[#A18B70]">
+              Thoughtfully designed. Personally lived.
+            </p>
+
+            <ArrowUpRight
+              size={19}
+              strokeWidth={1.5}
+              className="shrink-0 text-[#A18B70]"
+            />
+          </div>
         </div>
       </div>
     </section>
